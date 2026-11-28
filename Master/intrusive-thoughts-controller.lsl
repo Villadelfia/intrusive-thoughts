@@ -54,10 +54,11 @@ settext()
         llRegionSayTo(target, MANTRA_CHANNEL, "END");
         llMessageLinked(LINK_SET, M_API_STATUS_DONE, "", (string)"");
     }
-    else
+    else if(llGetTime() > 0.25)
     {
         debug("[settext] Updating M_API_STATUS_MESSAGE");
         llMessageLinked(LINK_SET, M_API_STATUS_MESSAGE, "Reading " + name + ":", (string)((string)line + "/" + (string)lines));
+        llResetTime();
     }
 }
 

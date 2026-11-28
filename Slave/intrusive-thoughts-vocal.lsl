@@ -33,12 +33,17 @@ integer maximumpostlength = 0;
 integer maximumpostsperhour = 0;
 list speechhistory = [];
 integer tempDisable = FALSE;
+integer timerMin = 0;
+integer timerMax = 0;
+integer momentOfClarity = FALSE;
+integer momentOfClarityTime = 0;
 
 softReset()
 {
     tempDisable = TRUE;
     mute = FALSE;
     mindless = FALSE;
+    llSetTimerEvent(0.0);
     checkSetup();
 }
 
@@ -72,6 +77,11 @@ hardReset()
     maximumpostlength = 0;
     maximumpostsperhour = 0;
     speechhistory = [];
+    timerMin = 0;
+    timerMax = 0;
+    momentOfClarity = FALSE;
+    momentOfClarityTime = 0;
+    llSetTimerEvent(0.0);
     checkSetup();
 }
 
@@ -142,6 +152,14 @@ handleSay(string message)
 {
     if(tempDisable)
     {
+        llMessageLinked(LINK_SET, S_API_SAY, message, (key)name);
+        return;
+    }
+    if(momentOfClarity)
+    {
+        momentOfClarity = FALSE;
+        momentOfClarityTime = random(timerMin * 60, timerMax * 60);
+        llResetTime();
         llMessageLinked(LINK_SET, S_API_SAY, message, (key)name);
         return;
     }
@@ -441,6 +459,11 @@ checkSetup()
 {
     if(name != "" || mute || mindless) llOwnerSay("@redirchat:" + (string)VOICE_CHANNEL + "=add,rediremote:" + (string)VOICE_CHANNEL + "=add");
     else                               llOwnerSay("@redirchat:" + (string)VOICE_CHANNEL + "=rem,rediremote:" + (string)VOICE_CHANNEL + "=rem");
+    if(timerMax > 0 && tempDisable == FALSE) {
+        llResetTime();
+        llSetTimerEvent(15.0);
+        momentOfClarityTime = random(timerMin * 60, timerMax * 60);
+    }
 }
 
 default
@@ -539,6 +562,28 @@ default
         llListen(0, "", NULL_KEY, "");
         setupVoiceChannel();
         llListen(VOICE_CHANNEL, "", llGetOwner(), "");
+    }
+
+    timer()
+    {
+        if(tempDisable == TRUE || timerMax <= 0) return;
+        if(momentOfClarity == FALSE && llGetTime() > momentOfClarityTime)
+        {
+            llResetTime();
+            momentOfClarity = TRUE;
+            llSetObjectName("");
+            llOwnerSay("You feel a moment of clarity. The next thing you say, if you do it within 5 minutes, will not be filtered...");
+            llSetObjectName(slave_base);
+        }
+        else if(momentOfClarity == TRUE && llGetTime() >= 300.0)
+        {
+            llResetTime();
+            momentOfClarityTime = random(timerMin * 60, timerMax * 60);
+            momentOfClarity = FALSE;
+            llSetObjectName("");
+            llOwnerSay("You missed your moment of clarity...");
+            llSetObjectName(slave_base);
+        }
     }
 
     listen(integer c, string n, key k, string m)
@@ -672,6 +717,13 @@ default
         {
             m = llDeleteSubString(m, 0, llStringLength("MAXIMUM_SPOKEN_POSTS_PER_HOUR"));
             maximumpostsperhour = (integer)m;
+        }
+        else if(startswith(m, "MOMENT_OF_CLARITY_TIMER"))
+        {
+            list t = llParseString2List(m, [" "], []);
+            timerMin = (integer)llList2String(t, 1);
+            timerMax = (integer)llList2String(t, 2);
+            checkSetup();
         }
         else if(m == "END")
         {

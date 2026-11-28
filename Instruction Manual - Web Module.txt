@@ -61,17 +61,21 @@ These packets will be sent from the slave spontaneously under certain circumstan
 {
     "action": "URL_UPDATE",
     "url": "https://.../",
-    "secret": "very_secret_key"
+    "secret": "very_secret_key",
+    "primary_owner": "24e115c3-6c17-4d28-af88-62120e8ebf9e"
 }
 
 This will be sent when initially setting up the web module, whenever the wearer changes region, and whenever the system is trying to recover from an error. The secret is a randomly generated key that must be included in ALL your action packets or the system will refuse them.
+
+The primary owner is the primary owner of the slave, it is provided so that someone enterprising could set up a big service selling online IT control.
 
 
 # URL Error
 
 {
     "action": "URL_ERROR",
-    "reason": "reason_here"
+    "reason": "reason_here",
+    "primary_owner": "24e115c3-6c17-4d28-af88-62120e8ebf9e"
 }
 
 This is sent when the system cannot get a url for itself, and you must clear your saved url and secret. You may only respond "OK" or "NAK" to this. If you respond "OK", the system will temporarily turn itself off until it can get a URL again. If you respond "NAK", it'll stop trying to get a URL and will instead turn itself off until reconfigured by the Master HUD.

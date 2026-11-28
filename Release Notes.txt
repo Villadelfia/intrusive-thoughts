@@ -187,3 +187,5 @@ Version 3.0.7:
  - Allow, but do not display, slashes in objectification names to allow more flexibility in #RLV auto attach/detach.
  - Improve reliability of group changing for rez.
  - Add option to have focus target differentiate between standing and sitting. You can do this automatically if one attachment point suffices, or manually if not.
+ - Add "moment of clarity" feature to slaves.
+ - Fix incidental freezing of HUD display.

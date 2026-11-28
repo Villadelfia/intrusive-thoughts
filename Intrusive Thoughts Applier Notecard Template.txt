@@ -272,6 +272,12 @@ explain=/me speaks in a robotic tone, "This unit's free will has been disabled a
 █MAXIMUM_SPOKEN_POSTS_PER_HOUR
 5
 
+# Moment of clarity allows a random moment to be picked where the slave has 5 minutes to say
+# one thing entirely without filtering. The first number is the minimum time in minutes for
+# this to occur, the second number is the maximum time in minutes.
+█MOMENT_OF_CLARITY_TIMER
+60 600
+
 ######################
 # SECTION 3: AUDITORY FILTERING #
 ######################

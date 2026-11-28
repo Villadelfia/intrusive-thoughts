@@ -10,13 +10,13 @@
 #####################
 ## Name and identity settings ##
 #####################
+# The name that will be used in place of %ME% in spoofs.
+name = Avatar
+
 # The prefix for your objects. By default, it's set to "Avatar's", if you capture someone
 # as "Heels", with the default settings, they'd appear as "Avatar's Heels". You likely want
 # to set it to the possessive form of your name.
 objectprefix = Avatar's
-
-# The name that will be used in place of %ME% in spoofs.
-name = Avatar
 
 # This is what will show as the name when your food tries to talk. The objectprefix you configured above
 # will be prepended to this. In this example, it would show as "Avatar's Prey".
