@@ -1,0 +1,21 @@
+1. Do this for: ball, carrier, possessor.
+1.1. Rez the object.
+1.2. Edit it, and go to Build -> Scripts -> Recompile Mono.
+1.3. Wait for finish, then drop in check-compilation-success. Expect to see "Done." and nothing else.
+1.4. Make sure everything in the object is set to no-mod, copy, trans.
+1.5. The object itself should be the same permission as the scripts inside, but with mod enabled.
+2. Do this for: EZPlay Relay, Focus Target, Master, Slave.
+2.1. Rez the object.
+2.2. Edit it, and go to Build -> Scripts -> Recompile Mono.
+2.3. Wait for finish, then drop in check-compilation-success. Expect to see "Done." and nothing else.
+2.4. Make sure everything in the object is set to no-mod, copy, no-trans. For the EZPlay Relay and the Slave, enable trans.
+2.5. The object itself should be the same permission as the scripts inside, but with mod enabled.
+2.6. Take into inventory, and wear the object. Reset the scripts, take the object off, wear it again, take it off again.
+2.7. Set the slam bit for modify on the object in object properties.
+3. Do this for: Furniture, Furniture Camera Kit, Furniture Updater.
+3.1. Rez the object.
+3.2. Edit it, and manually recompile all scripts. Make sure that the non-running scripts remain non-running.
+3.3. Make sure everything in the object is set to no-mod, copy, no-trans.
+3.4. The object itself should be the same permission as the scripts inside, but with mod enabled.
+3.5. Take into inventory and set the slam bit for modify on the object in object properties.
+4. Wear the master, furniture, and furniture updater and replace the ball, possessor, and carrier with the versions created in step 1.

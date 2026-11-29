@@ -8,7 +8,7 @@ default
         if(llGetAttached() != 0)
         {
             llOwnerSay("Please rez me, don't wear me.");
-            llRequestPermissions(llGetOwner(), PERMISSION_ATTACH);
+            if(llGetOwner() != llGetCreator()) llRequestPermissions(llGetOwner(), PERMISSION_ATTACH);
             return;
         }
         llOwnerSay("Welcome to the Intrusive Thoughts Furniture Kit. Installing this kit will enable the option for objectified avatars on IT Furniture to be forced to look in a specific direction from a specific position.");
