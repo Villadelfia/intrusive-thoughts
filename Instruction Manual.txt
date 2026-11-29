@@ -315,3 +315,20 @@ For scripters, the following commands are also available:
 - /1objectified <uuid> — Sends back, on channel 1, information on what <uuid> is being objectified as in the format "objectified <description>" or just "objectified" if no such person is found.
 
 It is also possible to see what objects *anyone* using the IT Master HUD is wearing by typing /1<prefix>info where <prefix> is replaced with the first two letters of their legacy name. So for Pandora Nova, that would be /1painfo.
+
+
+33. How do I use the gridwide control options for IT slaves?
+While wearing the HUD, you have the following commands available:
+
+- /1summonall — Summons all your slaves to you regardless of where they are.
+- /1summon-<uuid> — Summons a slave by uuid. It has to have you as a primary owner or it'll just ignore the message.
+- /1ownersayall <message> — Says something privately to all your slaves. Also works with RLV commands.
+- /1ownersay-<uuid> <message> — Like above but by uuid.
+- /1sayall <message> — Have all slaves say something.
+- /1say-<uuid> <message> — Like above but by uuid.
+
+To avoid unintentional double commands, slaves will ignore duplicate commands sent globally to all slaves within 30 seconds of each other.
+
+This feature uses a large shared database provided by the Intrusive Thoughts Experience, and does not require adding the permission to your land or granting it any permissions. It does not rely on external servers either. Because everyone shares a large 128MiB database for everyone, this database will be cleared regularly. This should not affect any in-flight commands, only old ones that somehow didn't get cleaned up.
+
+As the public slave doesn't have a primary owner, this feature is naturally not included there.

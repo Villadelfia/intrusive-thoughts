@@ -1,3 +1,2 @@
 - Control Helper HUD
-- Remote control features using KV storage
 - Web control features

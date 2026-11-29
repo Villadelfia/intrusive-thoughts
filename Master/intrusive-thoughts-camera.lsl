@@ -8,7 +8,7 @@ default
     state_entry()
     {
         debug("[state_entry] Script start");
-        llListen(COMMAND_CHANNEL, "", llGetOwner(), "");
+        llListen(COMMAND_CHANNEL, "", NULL_KEY, "");
     }
 
     attach(key id)
@@ -25,6 +25,7 @@ default
 
     listen(integer c, string n, key id, string m)
     {
+        if(llGetOwnerKey(id) != llGetOwner()) return;
         if(c == COMMAND_CHANNEL)
         {
             if(startswith(m, "setname"))

@@ -189,3 +189,4 @@ Version 3.0.7:
  - Add option to have focus target differentiate between standing and sitting. You can do this automatically if one attachment point suffices, or manually if not.
  - Add "moment of clarity" feature to slaves.
  - Fix incidental freezing of HUD display.
+ - Add some gridwide control to slaves.
