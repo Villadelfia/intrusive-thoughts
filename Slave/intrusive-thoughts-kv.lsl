@@ -49,7 +49,7 @@ default
     {
         if(primary)
         {
-            global = llReadKeyValue("ITM-" + (string)primary);
+            if(llGetInventoryType("NO_GLOBAL") == INVENTORY_NONE) global = llReadKeyValue("ITM-" + (string)primary);
             personal = llReadKeyValue("ITM-" + (string)primary + "-" + (string)llGetOwner());
         }
     }
