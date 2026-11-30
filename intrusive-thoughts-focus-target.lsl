@@ -14,6 +14,7 @@ vector mode1Pos = ZERO_VECTOR;
 float mode1Dist = 0.5;
 integer activeMode = 0;
 string baseName = "";
+string origName = "";
 
 integer sitting()
 {
@@ -30,7 +31,8 @@ applystored()
         llSetRot(mode1Rot);
         llSetPos(mode1Pos);
         dist = mode1Dist;
-        llSetObjectName(baseName + ";sit");
+        if(llSubStringIndex(baseName, "Intrusive Thoughts Focus Target") == 0) llSetObjectName(baseName + "[m];sit");
+        else                                                                                   llSetObjectName("[m]" + baseName + ";sit");
     }
     if(!sit && activeMode == 1)
     {
@@ -38,7 +40,8 @@ applystored()
         llSetRot(mode0Rot);
         llSetPos(mode0Pos);
         dist = mode0Dist;
-        llSetObjectName(baseName + ";stand");
+        if(llSubStringIndex(baseName, "Intrusive Thoughts Focus Target") == 0) llSetObjectName(baseName + "[m];stand");
+        else                                                                                   llSetObjectName("[m]" + baseName + ";stand");
     }
 }
 
@@ -148,6 +151,7 @@ start()
 
     // Store the basename.
     baseName = llStringTrim(llList2String(llParseString2List(llGetObjectName(), [";"], []), 0), STRING_TRIM);
+    origName = llGetObjectName();
 
     // Update the description for slaves.
     updatestored();
@@ -344,7 +348,7 @@ default
         {
             singleMode = !singleMode;
             updatestored();
-            if(singleMode) llSetObjectName(baseName);
+            if(singleMode) llSetObjectName(origName);
             giveMenu();
         }
     }
@@ -352,6 +356,8 @@ default
     touch_start(integer num_detected)
     {
         if(llDetectedKey(0) != llGetOwner()) return;
+        llResetTime();
+        previewing = TRUE;
         giveMenu();
     }
 

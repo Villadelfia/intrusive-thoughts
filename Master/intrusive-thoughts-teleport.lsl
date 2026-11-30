@@ -95,7 +95,7 @@ default
 {
     state_entry()
     {
-        llListen(COMMAND_CHANNEL, "", llGetOwner(), "");
+        llListen(COMMAND_CHANNEL, "", NULL_KEY, "");
     }
 
     changed(integer change)
@@ -154,6 +154,7 @@ default
 
     listen(integer c, string n, key id, string m)
     {
+        if(llGetOwner() != llGetOwnerKey(id)) return;
         if(llToLower(m) == "update" || llToLower(m) == "redeliver")
         {
             llSetObjectName("");

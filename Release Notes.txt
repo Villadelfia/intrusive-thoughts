@@ -190,3 +190,4 @@ Version 3.0.7:
  - Add "moment of clarity" feature to slaves.
  - Fix incidental freezing of HUD display.
  - Add some gridwide control to slaves.
+ - Add helper HUD for easier control of some IT features.
