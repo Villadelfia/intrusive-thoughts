@@ -465,6 +465,15 @@ default
                 message = llStringTrim(llDeleteSubString(message, 0, llStringLength("release")), STRING_TRIM);
                 llMessageLinked(LINK_SET, M_API_RELEASE, message, NULL_KEY);
             }
+            else if(message == "link")
+            {
+                if(llGetOwnerKey(seenobjectkey) != llGetOwner()) return;
+                llRegionSay(-1443216791, (string)seenobjectkey);
+            }
+            else if(message == "unlink")
+            {
+                llRegionSayTo(seenobjectkey, -1443216791, "unlink");
+            }
         }
         else if(channel == UPDATE_CHANNEL)
         {
@@ -781,7 +790,11 @@ default
 
     touch_end(integer num)
     {
-        if(!started) return;
+        if(!started) 
+        {
+            llDialog(llGetOwner(), "You need to set me up first.\n\nIn your delivery folder you will find a notecard named 'Intrusive Thoughts Configuration.'\n\nOpen that notecard, fill it in, and then drop it onto the big [IT] button to get started.", ["OK"], MANTRA_CHANNEL-1);
+            return;
+        }
         string name = llGetLinkName(llDetectedLinkNumber(0));
         integer i = llListFindList(buttons, [name]);
         if(i == -1) return;

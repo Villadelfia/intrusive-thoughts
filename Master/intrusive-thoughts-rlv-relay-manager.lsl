@@ -457,7 +457,7 @@ default
                 integer l = llGetListLength(rests);
                 for(i = 0; i < l; ++i)
                 {
-                    restrictions += [str, oname, llList2String(rests, i)];
+                    restrictions += [str, oname + " (" + (string)llList2Key(rlvclients, hid) + ")", llList2String(rests, i)];
                 }
             }
             if(responses == llGetListLength(rlvclients))

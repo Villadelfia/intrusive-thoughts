@@ -175,20 +175,20 @@
 
 #define BUTTON_TRANSPARENCY 0.4
 
-string master_base = "Intrusive Thoughts Master [v3.0.7c]";
-string slave_base = "Intrusive Thoughts Slave [v3.0.7c]";
-#define VERSION_S "IT-Slave v3.0.7c"
-#define VERSION_M "IT-Master v3.0.7c"
+string master_base = "Intrusive Thoughts Master [v3.0.7d]";
+string slave_base = "Intrusive Thoughts Slave [v3.0.7d]";
+#define VERSION_S "IT-Slave v3.0.7d"
+#define VERSION_M "IT-Master v3.0.7d"
 // 3 digits for major
 // 3 digits for minor
 // 3 digits for patch
 // 2 digits for revision with base = 00, a = 01, b = 02...
-#define VERSION_CMP "00300000706"
-#define VERSION_FULL "69CB01"
+#define VERSION_CMP "00300000707"
+#define VERSION_FULL "69CB02"
 #define VERSION_MAJOR 3
 #define VERSION_MINOR 0
 #define VERSION_PATCH 7
-#define FURNITURE_VERSION 22
+#define FURNITURE_VERSION 27
 #define UPDATE_URL "https://villadelfia.org/sl/it-version.php"
 
 #ifdef DEBUG

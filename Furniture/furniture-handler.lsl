@@ -22,6 +22,8 @@ key storedavatar = NULL_KEY;
 key capturing = NULL_KEY;
 string storedname = "";
 integer waitingForRez = FALSE;
+key upcomingRez = NULL_KEY;
+integer delayDone = FALSE;
 integer menuState = 0;
 integer gaveUnlockNotification = FALSE;
 list targets = [];
@@ -566,6 +568,7 @@ state running
         llListen(MANTRA_CHANNEL, "", NULL_KEY, "");
         llListen(GAZE_CHAT_CHANNEL, "", NULL_KEY, "");
         llListen(5, "", NULL_KEY, "");
+        llListen(-1443216791, "", NULL_KEY, "unlink");
         objectGroup = llGetObjectDesc();
         objectGroup = llStringTrim(objectGroup, STRING_TRIM);
         llSetObjectDesc(objectGroup);
@@ -686,7 +689,7 @@ state running
                 integer option = 4 | 1;
                 if(animationMode == 1) option = 4 | 2;
                 makeNewTimer();
-                llRezObjectWithParams("ball", [REZ_PARAM, option, REZ_PARAM_STRING, (string)whoCaptured]);
+                upcomingRez = llRezObjectWithParams("ball", [REZ_PARAM, option, REZ_PARAM_STRING, (string)whoCaptured]);
                 waitingForRez = TRUE;
                 llSetTimerEvent(15.0);
             }
@@ -877,7 +880,7 @@ state running
                     integer option = 4 | 1;
                     if(animationMode == 1) option = 4 | 2;
                     makeNewTimer();
-                    llRezObjectWithParams("ball", [REZ_PARAM, option, REZ_PARAM_STRING, (string)whoCaptured]);
+                    upcomingRez = llRezObjectWithParams("ball", [REZ_PARAM, option, REZ_PARAM_STRING, (string)whoCaptured]);
                     waitingForRez = TRUE;
                     llSetTimerEvent(15.0);
                 }
@@ -977,6 +980,20 @@ state running
             storedobject = NULL_KEY;
             storedavatar = NULL_KEY;
         }
+        else if(c == -1443216791)
+        {
+            if(llGetOwnerKey(id) != llGetOwner()) return;
+            if(storedobject != NULL_KEY) return;
+            if(llGetPermissionsKey() != llGetOwner()) return;
+            if(llGetPermissions() & PERMISSION_CHANGE_LINKS == 0) return;
+            if(llGetLinkNumber() == 0) return;
+            llBreakLink(llGetLinkNumber());
+            llOwnerSay("This furniture is self-destructing and reverting to the original object.");
+            if(!furnitureIsAlwaysVisible) llMessageLinked(LINK_THIS, FM_API_SET_VISIBLE, (string)TRUE, NULL_KEY);
+            llSleep(10.0);
+            llDie();
+            while(TRUE) llSleep(1.0);
+        }
     }
 
     touch_start(integer num_detected)
@@ -990,6 +1007,11 @@ state running
     // Object_rez event is only used for objectification.
     object_rez(key id)
     {
+        if(id != upcomingRez) 
+        {
+            llRegionSayTo(id, MANTRA_CHANNEL, "check");
+            return;
+        }
         if(!waitingForRez) return;
         if(llList2String(llGetObjectDetails(id, [OBJECT_NAME]), 0) != "ball") return;
         llSetTimerEvent(0.0);
@@ -997,6 +1019,7 @@ state running
         storedobject = id;
         storedavatar = capturing;
         storedname = llGetObjectName();
+        upcomingRez = NULL_KEY;
 
         if(animationMode == 2)
         {
@@ -1022,18 +1045,25 @@ state running
         // Increment real time.
         lockTimeElapsedReal += llGetAndResetTime();
 
-        // Quit if the object isn't here.
-        if(llGetAgentSize(lockedAvatar) == ZERO_VECTOR) return;
+        if(delayDone == TRUE && llGetAgentSize(lockedAvatar) != ZERO_VECTOR) {
+            capturing = lockedAvatar;
+            integer option = 4 | 1;
+            if(animationMode == 1) option = 4 | 2;
+            gaveUnlockNotification = FALSE;
+            upcomingRez = llRezObjectWithParams("ball", [REZ_PARAM, option, REZ_PARAM_STRING, (string)whoCaptured]);
+            waitingForRez = TRUE;
+            llSetTimerEvent(15.0);
+            llSensorRemove();
+            return;
+        }
 
-        // Otherwise, go for it!
-        capturing = lockedAvatar;
-        integer option = 4 | 1;
-        if(animationMode == 1) option = 4 | 2;
-        gaveUnlockNotification = FALSE;
-        llRezObjectWithParams("ball", [REZ_PARAM, option, REZ_PARAM_STRING, (string)whoCaptured]);
-        waitingForRez = TRUE;
-        llSetTimerEvent(15.0);
+        // Quit if the object isn't here.
+        delayDone = FALSE;
+        if(llGetAgentSize(lockedAvatar) == ZERO_VECTOR) return;
+        delayDone = TRUE;
+        llSetTimerEvent(0.0);
         llSensorRemove();
+        sensortimer(15.0);
     }
 
     // The basic timer is used to track the presence of the object. Once it's gone, we clear up our state.
@@ -1054,7 +1084,7 @@ state running
             {
                 integer option = 4 | 1;
                 if(animationMode == 1) option = 4 | 2;
-                llRezObjectWithParams("ball", [REZ_PARAM, option, REZ_PARAM_STRING, (string)whoCaptured]);
+                upcomingRez = llRezObjectWithParams("ball", [REZ_PARAM, option, REZ_PARAM_STRING, (string)whoCaptured]);
                 waitingForRez = TRUE;
                 llSetTimerEvent(15.0);
                 return;
@@ -1064,7 +1094,10 @@ state running
             else
             {
                 waitingForRez = FALSE;
-                if(lockedAvatar) sensortimer(5.0);
+                if(lockedAvatar) {
+                    sensortimer(5.0);
+                    delayDone = FALSE;
+                }
                 return;
             }
         }
@@ -1074,7 +1107,10 @@ state running
             storedavatar = NULL_KEY;
             storedobject = NULL_KEY;
             if(!furnitureIsAlwaysVisible) llMessageLinked(LINK_THIS, FM_API_SET_VISIBLE, (string)FALSE, NULL_KEY);
-            if(lockedAvatar) sensortimer(5.0);
+            if(lockedAvatar) {
+                sensortimer(5.0);
+                delayDone = FALSE;
+            }
             return;
         }
         else if(canUnlock())
@@ -1127,7 +1163,10 @@ state running
             positionOffset = (vector)llList2String(data, 13);
             rotationOffset = (rotation)llList2String(data, 14);
             llResetTime();
-            if(lockedAvatar) sensortimer(5.0);
+            if(lockedAvatar) {
+                sensortimer(5.0);
+                delayDone = FALSE;
+            }
             scanCamera();
             llMessageLinked(LINK_THIS, X_API_RESTORE_SETTINGS_R, "OK", NULL_KEY);
         }

@@ -191,3 +191,5 @@ Version 3.0.7:
  - Fix incidental freezing of HUD display.
  - Add some gridwide control to slaves.
  - Add helper HUD for easier control of some IT features.
+ - Fix bug in all IT RLV relays regarding relogs.
+ - Add additional method for creating furniture.

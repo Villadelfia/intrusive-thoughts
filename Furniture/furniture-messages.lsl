@@ -152,7 +152,7 @@ default
         }
         else if(num == FM_WELCOME)
         {
-            llOwnerSay("Welcome to your " + llGetObjectName() + ".\n\nFirst, I need to link up with another object. Drop the script I am giving you right now into that object and follow the instructions.\n\nAdvanced users have two more options:\n- You can also just link me to the object you want to use as furniture. I need to be the root prim of the linkset, so select me last.\n- Click and hold me for 2 seconds and I'll become an unlinked furniture, ideal for no-mod objects or if you want multiple furnitures over one object.");
+            llOwnerSay("Welcome to your " + llGetObjectName() + ".\n\nFirst, I need to link up with another object. Drop the script I am giving you right now into that object and follow the instructions.\n\nAdvanced users have three more options:\n- You can also just link me to the object you want to use as furniture. I need to be the root prim of the linkset, so select me last.\n- Click and hold me for 2 seconds and I'll become an unlinked furniture, ideal for no-mod objects or if you want multiple furnitures over one object.\n- While wearing your IT Master HUD, cam the object that is to become the furniture, and type [secondlife:///app/chat/1/link /1link].");
             llGiveInventory(llGetOwner(), "IT Furniture Linking Script");
             llPreloadSound("dec9fb53-0fef-29ae-a21d-b3047525d312");
             llSetStatus(STATUS_PHANTOM, TRUE);

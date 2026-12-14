@@ -284,10 +284,25 @@ default
         if(id)
         {
             llSetTimerEvent(0.0);
-            llSleep(30.0);
-            llRegionSayTo(id, RLVRC, "ping,"+(string)id+",ping,ping");
-            llSetTimerEvent(30.0);
+            if(llList2Vector(llGetObjectDetails(id, [OBJECT_POS]), 0) == ZERO_VECTOR)
+            {
+                llMessageLinked(LINK_SET, RLV_API_CLR_SRC, (string)rlvid, NULL_KEY);
+                restrictions = [];
+                id = NULL_KEY;
+                sitid = NULL_KEY;
+            }
+            else
+            {
+                sensortimer(30.0);
+            }
         }
+    }
+
+    no_sensor()
+    {
+        llSensorRemove();
+        llRegionSayTo(id, RLVRC, "ping,"+(string)id+",ping,ping");
+        llSetTimerEvent(30.0);
     }
 
     attach(key id)

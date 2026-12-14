@@ -170,7 +170,8 @@ giveMenu()
     string oldn = llGetObjectName();
     llSetObjectName("");
     llOwnerSay("Focus Target Menu:");
-    llOwnerSay("You are seeing what the object or slave will see. Click [secondlife:///app/chat/5/" + llEscapeURL((string)llGetKey() + "preview") + " here] or wait a minute without touching the menu to stop. Click [secondlife:///app/chat/5/" + llEscapeURL((string)llGetKey() + "lock") + " here] to lock/unlock the focus target onto your avatar.");
+    if(previewing) llOwnerSay("You are seeing what the object or slave will see. Click [secondlife:///app/chat/5/" + llEscapeURL((string)llGetKey() + "preview") + " here] or wait a minute without touching the menu to stop. Click [secondlife:///app/chat/5/" + llEscapeURL((string)llGetKey() + "lock") + " here] to lock/unlock the focus target onto your avatar.");
+    else           llOwnerSay("You can click [secondlife:///app/chat/5/" + llEscapeURL((string)llGetKey() + "prev") + " here] to see what the object or slave will see. Click [secondlife:///app/chat/5/" + llEscapeURL((string)llGetKey() + "preview") + " here] or wait a minute without touching the menu to stop. Click [secondlife:///app/chat/5/" + llEscapeURL((string)llGetKey() + "lock") + " here] to lock/unlock the focus target onto your avatar.");
     llOwnerSay(" ");
     llOwnerSay("Adjustment amount:");
     llOwnerSay("[secondlife:///app/chat/5/" + llEscapeURL((string)llGetKey() + "a0") + " Fine (1cm / 2.5°)]/[secondlife:///app/chat/5/" + llEscapeURL((string)llGetKey() + "a1") + " medium (5cm / 10°)]/[secondlife:///app/chat/5/" + llEscapeURL((string)llGetKey() + "a2") + " coarse (10cm / 25°)]");
@@ -356,8 +357,6 @@ default
     touch_start(integer num_detected)
     {
         if(llDetectedKey(0) != llGetOwner()) return;
-        llResetTime();
-        previewing = TRUE;
         giveMenu();
     }
 
