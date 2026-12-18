@@ -52,10 +52,14 @@ scanLinkSet(integer canAdd)
             add += [(string)llList2Float(details, 3)];
 
             // GLTF alpha mode + mask value + alpha blend + tint color.
-            add += [(string)llList2Integer(details, 10)];
-            add += [(string)llList2Float(details, 11)];
-            add += [(string)llList2Float(details, 9)];
-            add += [(string)llList2Vector(details, 8)];
+            if(llGetListEntryType(details, 10) == TYPE_STRING) add += [-1];
+            else                                                          add += [(string)llList2Integer(details, 10)];
+            if(llGetListEntryType(details, 11) == TYPE_STRING) add += [-1];
+            else                                                          add += [(string)llList2Float(details, 11)];
+            if(llGetListEntryType(details, 9) == TYPE_STRING) add += [-1];
+            else                                                         add += [(string)llList2Float(details, 9)];
+            if(llGetListEntryType(details, 8) == TYPE_STRING) add += [-1];
+            else                                                         add += [(string)llList2Vector(details, 8)];
         }
         data += add;
         @skip;
@@ -79,6 +83,8 @@ doShow()
 {
     scanLinkSet(FALSE);
     list data = llParseString2List(llLinksetDataRead("link_texture_data"), [";"], []);
+    list toset;
+    list dets;
     integer n = llGetListLength(data);
     integer i;
     integer j;
@@ -90,12 +96,24 @@ doShow()
         {
             llSetLinkPrimitiveParamsFast(target,[PRIM_ALPHA_MODE, j, (integer)llList2String(data, (i+2)+(j*6)+0), (integer)llList2String(data, (i+2)+(j*7)+1)]);
             llSetLinkAlpha(target, (float)llList2String(data, (i+2)+(j*7)+2), j);
-            llSetLinkGLTFOverrides(target, j, [
-                OVERRIDE_GLTF_BASE_ALPHA_MODE, (integer)llList2String(data, (i+2)+(j*7)+3), 
-                OVERRIDE_GLTF_BASE_ALPHA_MASK, (float)llList2String(data, (i+2)+(j*7)+4),
-                OVERRIDE_GLTF_BASE_ALPHA, (float)llList2String(data, (i+2)+(j*7)+5),
-                OVERRIDE_GLTF_BASE_COLOR_FACTOR, (vector)llList2String(data, (i+2)+(j*7)+6)
-            ]);
+            dets = llGetLinkPrimitiveParams(target, [PRIM_GLTF_BASE_COLOR, j]);
+            toset = [PRIM_GLTF_BASE_COLOR, j, llList2String(dets, 0), llList2Vector(dets, 1), llList2Vector(dets, 2), llList2Float(dets, 3)];
+            if(llList2String(data, (i+2)+(j*7)+5) != "-1" || llList2String(data, (i+2)+(j*7)+6) != "-1") {
+                if(llList2String(data, (i+2)+(j*7)+6) == "-1") toset += [<1.0, 1.0, 1.0>];
+                else toset += [(vector)llList2String(data, (i+2)+(j*7)+6)];
+                if(llList2String(data, (i+2)+(j*7)+5) == "-1") toset += [1.0];
+                else toset += [(float)llList2String(data, (i+2)+(j*7)+5)];
+            } else {
+                toset += [""];
+                toset += [""];
+            }
+            if(llList2String(data, (i+2)+(j*7)+3) != "-1") toset += [(integer)llList2String(data, (i+2)+(j*7)+3)];
+            else toset += [""];
+            if(llList2String(data, (i+2)+(j*7)+4) != "-1") toset += [(float)llList2String(data, (i+2)+(j*7)+4)];
+            else toset += [""];
+            if(llGetListEntryType(dets, 8) == TYPE_STRING) toset += [""];
+            else toset += [llList2Integer(dets, 8)];
+            llSetLinkPrimitiveParamsFast(target, toset);
         }
     }
 }
