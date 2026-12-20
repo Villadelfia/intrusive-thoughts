@@ -79,51 +79,51 @@ givemenu()
     else if(menustate == MENU_WORN_TOP)
     {
         getballdetails(targetball);
-        llDialog(llGetOwner(), "Editing your " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/inspect)\n\n1. Rename.\n2. IM options.\n3. Vision options.\n4. Hearing options.\n5. Speech options.\n6. Dazing options.\n7. Camera options.\n8. Inventory options.\n9. World options.\n10. Toggle visibility.\n11. Release.", orderbuttons(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "BACK"]), HELPER_CHANNEL);
+        llDialog(llGetOwner(), "Editing your " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/about)\n\n1. Rename.\n2. IM options.\n3. Vision options.\n4. Hearing options.\n5. Speech options.\n6. Dazing options.\n7. Camera options.\n8. Inventory options.\n9. World options.\n10. Toggle visibility.\n11. Release.", orderbuttons(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "BACK"]), HELPER_CHANNEL);
     }
     else if(menustate == MENU_WORN_RENAME)
     {
-        llTextBox(llGetOwner(), "Rename your " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/inspect) to what? (Leave empty to cancel.)", HELPER_CHANNEL);
+        llTextBox(llGetOwner(), "Rename your " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/about) to what? (Leave empty to cancel.)", HELPER_CHANNEL);
     }
     else if(menustate == MENU_WORN_IM)
     {
         string setting = llList2String(llParseString2List(targetrestrictions, [","], []), 0);
-        llDialog(llGetOwner(), "IM options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/inspect)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. No starting IMs.\n2. No sending IMs.\n3. No IMs.", orderbuttons(["0", "1", "2", "3", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
+        llDialog(llGetOwner(), "IM options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/about)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. No starting IMs.\n2. No sending IMs.\n3. No IMs.", orderbuttons(["0", "1", "2", "3", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
     }
     else if(menustate == MENU_WORN_VISION)
     {
         string setting = llList2String(llParseString2List(targetrestrictions, [","], []), 1);
-        llDialog(llGetOwner(), "Vision options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/inspect)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. Dark 10m.\n2. Light 10m.\n3. Dark 5m.\n4. Light 5m.\n5. Dark 2m.\n6. Light 2m.\n7. Dark 0.5m.\n8. Light 0.5m.\n9. Blind.", orderbuttons(["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", " ", "BACK"]), HELPER_CHANNEL);
+        llDialog(llGetOwner(), "Vision options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/about)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. Dark 10m.\n2. Light 10m.\n3. Dark 5m.\n4. Light 5m.\n5. Dark 2m.\n6. Light 2m.\n7. Dark 0.5m.\n8. Light 0.5m.\n9. Blind.", orderbuttons(["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", " ", "BACK"]), HELPER_CHANNEL);
     }
     else if(menustate == MENU_WORN_HEARING)
     {
         string setting = llList2String(llParseString2List(targetrestrictions, [","], []), 2);
-        llDialog(llGetOwner(), "Hearing options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/inspect)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. Only hear wearer and other worn objects.\n2. Only hear wearer.\n3. Deaf.", orderbuttons(["0", "1", "2", "3", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
+        llDialog(llGetOwner(), "Hearing options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/about)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. Only hear wearer and other worn objects.\n2. Only hear wearer.\n3. Deaf.", orderbuttons(["0", "1", "2", "3", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
     }
     else if(menustate == MENU_WORN_SPEECH)
     {
         string setting = llList2String(llParseString2List(targetrestrictions, [","], []), 3);
-        llDialog(llGetOwner(), "Speech options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/inspect)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. Can only speak to wearer and other worn objects, can emote in public.\n2. No longer capable of emotes.\n3. Completely mute.", orderbuttons(["0", "1", "2", "3", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
+        llDialog(llGetOwner(), "Speech options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/about)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. Can only speak to wearer and other worn objects, can emote in public.\n2. No longer capable of emotes.\n3. Completely mute.", orderbuttons(["0", "1", "2", "3", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
     }
     else if(menustate == MENU_WORN_DAZING)
     {
         string setting = llList2String(llParseString2List(targetrestrictions, [","], []), 4);
-        llDialog(llGetOwner(), "Dazing options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/inspect)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. Location and people hidden.", orderbuttons(["0", "1", " ", " ", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
+        llDialog(llGetOwner(), "Dazing options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/about)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. Location and people hidden.", orderbuttons(["0", "1", " ", " ", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
     }
     else if(menustate == MENU_WORN_CAMERA)
     {
         string setting = llList2String(llParseString2List(targetrestrictions, [","], []), 5);
-        llDialog(llGetOwner(), "Camera options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/inspect)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. Camera focused on you.", orderbuttons(["0", "1", " ", " ", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
+        llDialog(llGetOwner(), "Camera options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/about)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. Camera focused on you.", orderbuttons(["0", "1", " ", " ", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
     }
     else if(menustate == MENU_WORN_INVENTORY)
     {
         string setting = llList2String(llParseString2List(targetrestrictions, [","], []), 6);
-        llDialog(llGetOwner(), "Inventory options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/inspect)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. No inventory access.", orderbuttons(["0", "1", " ", " ", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
+        llDialog(llGetOwner(), "Inventory options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/about)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. No inventory access.", orderbuttons(["0", "1", " ", " ", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
     }
     else if(menustate == MENU_WORN_WORLD)
     {
         string setting = llList2String(llParseString2List(targetrestrictions, [","], []), 7);
-        llDialog(llGetOwner(), "World options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/inspect)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. No world interaction.", orderbuttons(["0", "1", " ", " ", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
+        llDialog(llGetOwner(), "World options for " + targetdesc + " (secondlife:///app/agent/"+(string)targetavatar+"/about)\n\nCurrent setting: " + setting + ".\n\n0. No restrictions.\n1. No world interaction.", orderbuttons(["0", "1", " ", " ", " ", " ", " ", " ", " ", " ", " ", "BACK"]), HELPER_CHANNEL);
     }
     else if(menustate == MENU_FOCUS_ROOT)
     {

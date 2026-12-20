@@ -17,6 +17,7 @@ default
         if(change & CHANGED_OWNER)
         {
             llLinksetDataReset();
+            llLinksetDataWriteProtected("primary", (string)wearer, "");
             resetscripts();
         }
 #ifndef PUBLIC_SLAVE
@@ -42,6 +43,7 @@ default
         {
             if(wearer != llGetOwner()) return;
             llMessageLinked(LINK_SET, S_API_STARTED, llDumpList2String(owners, ","), primary);
+            llSetObjectDesc((string)primary);
 #ifndef PUBLIC_SLAVE
             if(notifyLogon)
             {
@@ -66,6 +68,7 @@ default
                 else llInstantMessage(primary, "The " + VERSION_S + " has been taken off by secondlife:///app/agent/" + (string)llGetOwner() + "/about at " + slurl() + ".");
                 llSetObjectName(slave_base);
             }
+            llSetObjectDesc((string)primary);
         }
 #endif
     }
@@ -74,9 +77,7 @@ default
     state_entry()
     {
         primary = llList2Key(llGetObjectDetails(llGetKey(), [OBJECT_LAST_OWNER_ID]), 0);
-#ifdef RETAIL_MODE
-        if(primary == llGetCreator()) primary = llGetOwner();
-#endif
+
         // Reload from LSD.
         owners = llParseString2List(llLinksetDataReadProtected("secondary", ""), [","], []);
         if(llLinksetDataReadProtected("primary", "") != "") primary = (key)llLinksetDataReadProtected("primary", "");
@@ -84,6 +85,10 @@ default
         if(llLinksetDataReadProtected("groupaccess", "") != "") groupaccess = (integer)llLinksetDataReadProtected("groupaccess", "");
         if(llLinksetDataReadProtected("lognotify", "") != "") notifyLogon = (integer)llLinksetDataReadProtected("lognotify", "");
         if(llLinksetDataReadProtected("tpnotify", "") != "") notifyTeleport = (integer)llLinksetDataReadProtected("tpnotify", "");
+        
+#ifdef RETAIL_MODE
+        if(primary == llGetCreator()) primary = llGetOwner();
+#endif
 
         wearer = llGetOwner();
         prefix = llGetSubString(llGetUsername(llGetOwner()), 0, 1);

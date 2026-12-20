@@ -193,3 +193,4 @@ Version 3.0.7:
  - Add helper HUD for easier control of some IT features.
  - Fix bug in all IT RLV relays regarding relogs.
  - Add additional method for creating furniture.
+ - Fix IT slave auto-updating. Because it's actually the already worn one doing the check, it'll take two updates for you to feel the better behaviour.
