@@ -88,8 +88,8 @@ default
                 list params = llParseString2List(m, [" "], []);
                 integer attachedto = (integer)llList2String(params, 1);
                 string oversion = llList2String(params, 2);
-                key oprimary = llList2Key(llGetObjectDetails(k, [OBJECT_LAST_OWNER_ID]), 0);
-                key mprimary = llList2Key(llGetObjectDetails(llGetKey(), [OBJECT_LAST_OWNER_ID]), 0);
+                key oprimary = (key)llList2String(llGetObjectDetails(k, [OBJECT_DESC]), 0);
+                key mprimary = primary;
                 if(llGetListLength(params) < 3) oversion = "00000000000";
                 if(ishigherversion(oversion) && oprimary == mprimary)
                 {

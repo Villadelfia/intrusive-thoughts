@@ -67,7 +67,7 @@ default
                 llUpdateKeyValue(k, "ownersay @tploc=y,unsit=y,tpto:" + region + "/" + x + "/" + y + "/" + z + "=force", FALSE, "");
                 if(llListFindList(setkeys, [k]) == -1) setkeys += [k];
                 llSetObjectName(master_base);
-                llOwnerSay("Summoning secondlife:///app/agent/" + (string)who + "/inspect");
+                llOwnerSay("Summoning secondlife:///app/agent/" + (string)who + "/about");
                 llSetTimerEvent(30.0);
             }
         }
@@ -93,7 +93,7 @@ default
                 llUpdateKeyValue(k, "ownersay " + m, FALSE, "");
                 if(llListFindList(setkeys, [k]) == -1) setkeys += [k];
                 llSetObjectName(master_base);
-                llOwnerSay("Saying to secondlife:///app/agent/" + (string)who + "/inspect: " + m);
+                llOwnerSay("Saying to secondlife:///app/agent/" + (string)who + "/about: " + m);
                 llSetTimerEvent(30.0);
             }
         }
@@ -119,7 +119,7 @@ default
                 llUpdateKeyValue(k, "say " + m, FALSE, "");
                 if(llListFindList(setkeys, [k]) == -1) setkeys += [k];
                 llSetObjectName(master_base);
-                llOwnerSay("Having secondlife:///app/agent/" + (string)who + "/inspect say: " + m);
+                llOwnerSay("Having secondlife:///app/agent/" + (string)who + "/about say: " + m);
                 llSetTimerEvent(30.0);
             }
         }
