@@ -501,6 +501,7 @@ default
             {
                 if(llAvatarOnSitTarget() == NULL_KEY) die();
                 llSetRegionPos(llList2Vector(llGetObjectDetails(rezzer, [OBJECT_POS]), 0));
+                if(animation == "hide_b") llRegionSayTo(llAvatarOnSitTarget(), RLVRC, "invisifix," + (string)llAvatarOnSitTarget() + ",@attachover:~invisifix=force");
                 llRegionSayTo(llAvatarOnSitTarget(), RLVRC, "release," + (string)llAvatarOnSitTarget() + ",!release");
                 llSleep(0.5);
                 llUnSit(llAvatarOnSitTarget());
@@ -634,6 +635,7 @@ default
                     llRegionSayTo(firstavatar, 0, m);
                     llSetObjectName("ball");
                     llSetRegionPos(llList2Vector(llGetObjectDetails(rezzer, [OBJECT_POS]), 0));
+                    if(animation == "hide_b") llRegionSayTo(firstavatar, RLVRC, "invisifix," + (string)firstavatar + ",@attachover:~invisifix=force");
                     llRegionSayTo(firstavatar, RLVRC, "release," + (string)firstavatar + ",!release");
                     llSleep(0.5);
                     llUnSit(firstavatar);
@@ -703,6 +705,7 @@ default
                 else
                 {
                     llSetRegionPos(my - offset);
+                    if(animation == "hide_b") llRegionSayTo(llAvatarOnSitTarget(), RLVRC, "invisifix," + (string)llAvatarOnSitTarget() + ",@attachover:~invisifix=force");
                     llRegionSayTo(llAvatarOnSitTarget(), RLVRC, "release," + (string)llAvatarOnSitTarget() + ",!release");
                     llSleep(0.5);
                     llUnSit(llAvatarOnSitTarget());
